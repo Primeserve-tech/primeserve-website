@@ -38,7 +38,7 @@ const faqs = [
   ["What is DGFT DSC?", "DGFT DSC supports applicable foreign-trade and DGFT-related digital transactions."],
   ["What is Signing DSC?", "A Signing DSC is used to authenticate and digitally sign supported documents and filings."],
   ["What is Signing + Encryption DSC?", "It combines digital signing with encryption capabilities for supported applications that require both."],
-  ["How long is a DSC valid?", "Available validity options may include one, two or three years, depending on certificate type and the authorized ecosystem."],
+  ["How long is a DSC valid?", "We offer one-year DSCs. The Controller of Certifying Authorities (CCA) limits newly issued end-user DSCs to a maximum of one year."],
   ["Can I renew my DSC?", "Yes. Primeserve can assist with the applicable renewal and verification process."],
   ["Where can a DSC be used?", "Common use cases include GST, Income Tax, MCA, tenders, procurement, DGFT, ICEGATE, EPFO and document signing."],
   ["What documents are required for DSC?", "Requirements vary by applicant and certificate type. The Primeserve team will share the applicable checklist after reviewing your request."],
@@ -231,9 +231,9 @@ function DscPage() {
       </section>
 
       <section className="dsc-section dsc-validity-section">
-        <div><h2>Choose Your DSC Validity</h2><p>Select a preferred duration. Final availability depends on the selected certificate and authorized process.</p></div>
+        <div><h2>One-Year Digital Signature Certificates</h2><p>All new DSCs we offer are valid for one year from the date of issue.</p></div>
         <div className="dsc-validity-options">
-          {["1 Year", "2 Years", "3 Years"].map((item) => <button key={item} onClick={() => openApplication("Class 3 DSC")}><strong>{item}</strong><span>Validity option</span></button>)}
+          <button type="button" onClick={() => openApplication("Class 3 DSC")}><strong>1 Year</strong><span>Apply for a Class 3 DSC</span></button>
         </div>
       </section>
 
@@ -246,7 +246,7 @@ function DscPage() {
         <div className="dsc-centered-heading"><h2>Simple &amp; Secure DSC Application Process</h2></div>
         <div className="dsc-process-grid">
           {[
-            ["01", "Choose Your DSC", "Select certificate type, applicant type and validity."],
+            ["01", "Choose Your DSC", "Select your certificate type and applicant type."],
             ["02", "Complete Application & KYC", "Provide required information and complete the applicable verification process."],
             ["03", "Verification & Processing", "The application is verified and processed through the authorized DSC ecosystem."],
             ["04", "DSC Issuance / Download", "After successful approval, complete the applicable issuance and download process."],
@@ -304,7 +304,7 @@ function DscPage() {
                 <label>Email Address *<input type="email" name="email" />{errors.email && <small>{errors.email}</small>}</label>
                 <label>Applicant Type *<select name="applicantType" defaultValue=""><option value="" disabled>Select</option><option>Individual</option><option>Organization</option></select>{errors.applicantType && <small>{errors.applicantType}</small>}</label>
                 <label>DSC Requirement *<select name="requirement" value={requirement} onChange={(event) => setRequirement(event.target.value)}>{["Class 3 DSC", "Individual DSC", "Organization DSC", "DGFT DSC", "Signing DSC", "Signing + Encryption DSC", "Renewal", "Enterprise / Bulk DSC", "Other"].map((item) => <option key={item}>{item}</option>)}</select>{errors.requirement && <small>{errors.requirement}</small>}</label>
-                <label>Validity<select name="validity" defaultValue="2 Years"><option>1 Year</option><option>2 Years</option><option>3 Years</option></select></label>
+                <label>Validity<input name="validity" value="1 Year" readOnly /></label>
                 <label className="dsc-modal-wide">Company Name<input name="company" /></label>
                 <label className="dsc-modal-wide">Message<textarea name="message" rows="3" /></label>
                 <button className="btn btn-primary dsc-modal-submit" disabled={submitting}>{submitting ? "Submitting..." : "Submit DSC Request"}</button>

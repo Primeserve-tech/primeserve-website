@@ -1,3 +1,4 @@
+import CopyrightYear from "./CopyrightYear";
 import { useEffect, useState } from "react";
 import PolicyModal from "./PolicyModal";
 import { createId, getCmsData, saveCmsData } from "../cmsStore";
@@ -177,7 +178,7 @@ function CompactFooter() {
       </div>
 
       <div className="compact-footer-bottom">
-        <p>© 2026 Primeserve Global Solution Pvt. Ltd. All rights reserved. <small>CIN U62011UW2026PTC253187</small></p>
+        <p>© <CopyrightYear /> Primeserve Global Solution Pvt. Ltd. All rights reserved. <small>CIN U62011UW2026PTC253187</small></p>
         <div>
           <button onClick={() => setActivePolicy("privacy")}>Privacy Policy</button>
           <button onClick={() => setActivePolicy("terms")}>Terms of Service</button>

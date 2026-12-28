@@ -1,3 +1,4 @@
+import CopyrightYear from "./CopyrightYear";
 import { useEffect, useState } from "react";
 import logo from "../assets/primeserve-logo-clean.png";
 import PolicyModal from "./PolicyModal";
@@ -307,7 +308,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>
-          &copy; 2026 Primeserve Global Solution Pvt. Ltd. All rights reserved.
+          &copy; <CopyrightYear /> Primeserve Global Solution Pvt. Ltd. All rights reserved.
           <span>CIN U62011UW2026PTC253187</span>
         </p>
         <div className="footer-policy-links">
